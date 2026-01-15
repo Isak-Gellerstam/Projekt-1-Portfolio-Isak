@@ -1,0 +1,33 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--clr-bg-dark);
+    color:var(--clr-text);
+;
+}
+
+p {
+    font-weight: 600;
+}
+
+main{
+    padding-inline: 20%;
+    padding-block: 5%;
+}
+
+article{
+    display: flex;
+    flex-direction: column;
+    font-weight: 400;
+}
+
+img{
+    width: 150%;
+}
+
+.flex-text{
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}

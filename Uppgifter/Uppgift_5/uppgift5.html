@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Uppgift 5 - Flexbox</title>
+    <link rel="stylesheet" href="/assets/css/variabler.css">
+    <link rel="stylesheet" href="/assets/css/nav-style.css">
+    <link rel="stylesheet" href="assets/styles.css">
+<script src="/assets/js/menu.js"></script>
+</head>
+
+<body>
+    <nav>
+        <div class="flex-layout">
+            <span class="logo-brand">Webbutveckling</span>
+
+            <label class="switch">
+                <input id="input" type="checkbox" checked="darkTheme" />
+                <div class="slider round">
+                    <div class="sun-moon">
+                        <svg id="moon-dot-1" class="moon-dot" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="moon-dot-2" class="moon-dot" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="moon-dot-3" class="moon-dot" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="light-ray-1" class="light-ray" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="light-ray-2" class="light-ray" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="light-ray-3" class="light-ray" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+
+                        <svg id="cloud-1" class="cloud-dark" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-2" class="cloud-dark" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-3" class="cloud-dark" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-4" class="cloud-light" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-5" class="cloud-light" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-6" class="cloud-light" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                    </div>
+                    <div class="stars">
+                        <svg id="star-1" class="star" viewBox="0 0 20 20">
+                            <path
+                                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z">
+                            </path>
+                        </svg>
+                        <svg id="star-2" class="star" viewBox="0 0 20 20">
+                            <path
+                                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z">
+                            </path>
+                        </svg>
+                        <svg id="star-3" class="star" viewBox="0 0 20 20">
+                            <path
+                                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z">
+                            </path>
+                        </svg>
+                        <svg id="star-4" class="star" viewBox="0 0 20 20">
+                            <path
+                                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z">
+                            </path>
+                        </svg>
+                    </div>
+                </div>
+            </label>
+        </div>
+
+        <div class="flex-layout">
+            <ul class="primary-navigation" id="primary-navigation">
+                <li><a class="nav-link" href="/index.html">Hem</a></li>
+                <li class="dropdown">
+                    <a class="nav-link" href="#">Portfolio</a>
+                    <ul>
+                        <li><a class="nav-link" href="/portfolio.html">Visa Allt</a></li>
+                        <li class="dropdown">
+                            <a class="nav-link" href="#">Uppgifter</a>
+                            <ul>
+                                <li><a class="nav-link" href="/Uppgifter/Uppgift_1/uppgift1.html">Uppgift 1: Hello world</a></li>
+                                <li><a class="nav-link" href="/Uppgifter/Uppgift_2/uppgift2.html">Uppgift 2:Grundläggande element</a></li>
+                                <li><a class="nav-link" href="/Uppgifter/Uppgift_3/uppgift3.html">Uppgift 3: Sökvägar & länkar</a></li>
+                                <li><a class="nav-link" href="/Uppgifter/Uppgift_4/uppgift4.html">Uppgift 4: Img & Video</a></li>
+                                <li><a class="nav-link" href="/Uppgifter/Uppgift_5/uppgift5.html">Uppgift 5: Flexbox</a></li>
+                                <li><a class="nav-link" href="/Uppgifter/Uppgift_6/uppgift6.html">Uppgift 6: CSS Grid</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a class="nav-link" href="#">Projekt</a>
+                            <ul>
+                                <li><a class="nav-link" href="/portfolio.html">Projekt 1</a></li>
+                                <li><a class="nav-link" href="#">Större Projekt 2</a></li>
+                                <li><a class="nav-link" href="#">Största Projekt 3</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a class="nav-link" href="/about.html">Om</a></li>
+            </ul>
+        </div>
+
+        <button class="hamburger-button" id="hamburger-button" aria-label="hamburger-button" aria-expanded="false">
+            <svg fill="var(--clr-secondary)" class="icon-hamburger" viewbox="0 0 100 100" width="32">
+                <rect class="line top" width="90" height="3" x="5" y="30" rx="2"></rect>
+                <rect class="line middle" width="90" height="3" x="5" y="50" rx="2"></rect>
+                <rect class="line bottom" width="50" height="3" x="45" y="70" rx="2"></rect>
+            </svg>
+        </button>
+    </nav>
+
+
+
+        <main>
+            <article>
+                <!-- TODO: fixa allt här för fin layout med grid - glöm inte praxis! hur gör man med text och rubriker i html? -->
+                <h1>Ska jag använda Flexbox eller CSS Grid?</h1>
+                
+                <p>
+                    Flexbox och CSS Grid är två metoder för att bygga upp en layout med CSS. De jämförs ofta med varandra,
+                    trots att det är ganska stor skillnad mellan Flexbox och CSS Grid. I det här inlägget delar jag med mig
+                    av fördelar och nackdelar med de båda metoderna. <a
+                        href="https://whitespace.se/blogg/ska-jag-anvanda-flexbox-eller-css-grid/">Läs mer här</a>.
+                </p>
+                
+                <h2>För- &amp; nackdelar med Flexbox</h2>
+                <div class="flex-text">
+                    <p>
+                        Flexbox är bra för att strukturera innehållet (rubriker, stycken, länkar m.m.) i olika element
+                        (containers, sidhuvud, brödtext, m.m.)
+                        Bra för endimensionella element, det vill säga element som ska riktas åt ett håll. Flexbox bör
+                        användas om man vill skapa element som antingen är på en rad eller i en kolumn.
+                        Flexbox är inte det bästa valet för tvådimensionella element.
+                        Med Flexbox skriver man mindre kod än med CSS Grid.
+                        Bra om man behöver lite mer &quot;självständiga flexbarn&quot; som kan ha olika storlekar
+                    </p>
+                    <p>
+                        <img src="img/flexbox-1.jpg" alt="bild på flex">
+                    </p>
+                </div>
+    
+                <h2>För- &amp; nackdelar med CSS Grid</h2>
+    
+                <p>
+                    Bra för att strukturera layouten på element på en sida.
+                    Bra för tvådimensionella element. CSS Grid bör användas om man vill skapa element som är både en rad och en
+                    kolumn. Mindre bra för endimensionella element.
+                </p>
+    
+                <p>
+                    CSS Grid kan vara förvirrande på grund av dess tvådimensionalitet som du kan påverka med CSS-egenskaperna
+                    grid-column och grid-row. Jag brukar tänka så här:
+                    Bra för att strukturera layouten på element på en sida.
+                    Bra för tvådimensionella element. CSS Grid bör användas om man vill skapa element som är både en rad
+                    och en kolumn.
+                    Bra för kontrollera elementets s.k. &quot;barn&quot;.
+                    Mindre bra för endimensionella element.
+                </p>
+    
+                <h2>Slutsats</h2>
+    
+                <p>
+                    Sammanfattningsvis kan man säga att båda bör användas i din layout! CSS Grid är bra när man ska göra större
+                    layouter med tvådimensionella element och den påminner lite om en tabell, medan flexbox är bättre för
+                    endimensionella layouter som t.ex. en navbar, knapp eller kort på webbsidan.
+                </p>
+    
+                <p>
+                    Grid är också bra om man vill ha kontroll över elementets &quot;barn&quot;, medan flexbox enklare och med
+                    mindre kod tillåter element-barnen att vara lite mer självständiga och vara olika storlekar.
+                </p>
+            </article>
+        </main>    <footer>
+
+        <!-- TODO: sidfot - det som ska vara längst ned på sidan t.ex. länkar och en logo -->
+    </footer>
+</body>
+
+</html>

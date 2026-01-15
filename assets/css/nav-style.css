@@ -1,0 +1,556 @@
+/****************************************************
+ * Sektioner:
+ * 1) Nav layouts
+ * 2) Links / buttons
+ * 3) Dropdown menus
+ * 4) Responsivitet/mobil
+ * 5) light-dark knappen
+ ***************************************************/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ==========================
+    1) Nav layout
+   ========================== */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--menu-item-size) + 3em);
+
+  padding: calc(var(--menu-item-size) / 2) calc(var(--menu-item-size) * 1.5);
+  
+  background: var(--clr-navbar);
+  box-shadow: var(--clr-navbar-shadow);
+
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+}
+
+.flex-layout {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-item-size);
+}
+
+.logo-brand {
+  font-size: calc(var(--menu-item-size) * 1.3);
+  font-weight: bold;
+  color: var(--clr-secondary);
+  margin-block: 0;
+}
+
+.primary-navigation {
+  display: flex;
+  gap: calc(0.5em + var(--menu-item-size));
+  padding-inline: 0;
+  list-style: none;
+  margin: 0;
+  z-index: 133124123;
+}
+
+/* ==========================
+    2) Links / Buttons
+   ========================== */
+
+.nav-link:link,
+.nav-link:visited {
+  text-decoration: none;
+  color: var(--clr-secondary);
+  font-weight: 500;
+  font-size: calc(var(--menu-item-size) * 1.1);
+  white-space: nowrap;
+  margin: 0.5rem;
+  display: block;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--clr-highlight);
+}
+
+
+.nav-link.active {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hamburger-button {
+  all: unset;
+  display: none;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* ==========================
+     3) Dropdown menus
+   ========================== */
+
+li ul li a {
+  display: block;
+  padding: calc(var(--menu-dropdown-size) / 4) calc(var(--menu-dropdown-size) / 2);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown ul {
+  position: absolute;
+  display: none;
+  right: 0;
+  padding-inline: 0.3rem;
+  list-style: none;
+}
+
+.dropdown .dropdown::after {
+  content: "<";
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  color: var(--clr-secondary);
+  transform: translateY(-50%);
+  font-weight: bold;
+}
+
+.dropdown .dropdown:hover::after,
+.dropdown .dropdown:active::after {
+  color: var(--clr-active);
+}
+
+.dropdown:hover>ul,
+.dropdown:focus-within>ul {
+  display: block;
+  background: var(--clr-dropdown-background);
+  border-radius: var(--border-radius);
+  border: 2px solid var(--clr-line);
+  z-index: 99;
+}
+
+.dropdown ul .dropdown:hover>ul,
+.dropdown ul .dropdown:focus-within>ul {
+  display: block;
+  right: 100%;
+  top: 0;
+}
+
+.dropdown ul li a:hover,
+.dropdown ul li a:focus {
+  background: var(--clr-hover);
+  border-radius: var(--border-radius);
+  color: var(--clr-dropdown-background);
+}
+
+.dropdown ul li a:active {
+  background: var(--clr-secondary);
+  color: var(--clr-active);
+}
+
+.dropdown ul .dropdown:not(:first-child),
+.show-border {
+  border-top: 1px solid var(--clr-line);
+}
+
+/* ==========================
+    ¤) mobil
+   ========================== */
+
+@media (max-width: 768px) {
+
+  .dropdown:hover>ul,
+  .dropdown:focus-within>ul {
+    display: block;
+    border-radius: var(--border-radius);
+    border: none;
+    width: 100%;
+    position: static;
+    box-shadow: none;
+    padding: 0;
+    background: var(--clr-dropdown-background-mobile)
+   }
+
+  .dropdown ul .dropdown:hover>ul,
+  .dropdown ul .dropdown:focus-within>ul {
+    position: static;
+
+  }
+
+  .dropdown .dropdown::after {
+    display: none;
+
+  }
+
+  .hamburger-button {
+    display: grid;
+  }
+
+  .nav-link {
+    padding-block: 1rem;
+    margin-block: 0;
+  }
+
+  .primary-navigation {
+    position: fixed;
+    inset: 0;
+    top: 53px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    padding: 2rem;
+    background: var(--clr-navbar);
+
+    opacity: 0;
+    transform: translateX(100%);
+    transition: transform 250ms ease-in-out, opacity 250ms ease-in-out;
+
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .primary-navigation.open {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  nav {
+    justify-content: space-between;
+    width: 100%;
+    padding: calc(var(--menu-item-size) / 1.5) 1rem;
+  }
+
+  .icon-hamburger .line {
+    transition: rotate 250ms ease-in,
+      transform 250ms 200ms ease-in,
+      opacity 250ms 200ms ease-in-out;
+    transform-origin: center;
+  }
+
+  .icon-hamburger.morphToClose .line {
+    transition: rotate 250ms 200ms ease-in-out,
+      transform 250ms ease-in-out, opacity 250ms ease-in-out;
+    transform-origin: center;
+  }
+
+  .icon-hamburger.morphToClose .top {
+    transform: translateY(20px);
+    rotate: 45deg;
+  }
+
+  .icon-hamburger.morphToClose .middle {
+    rotate: -45deg;
+  }
+
+  .icon-hamburger.morphToClose .bottom {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================
+    5) Theme Toggle 
+
+   knappen tagen från nätet https://codepen.io/fbernack/pen/myePZYR
+
+   ========================== */
+   
+
+:root {
+  --scale: 0.75;
+  color-scheme: light;
+
+  &:has(input:checked) {
+    color-scheme: dark;
+  }
+}
+
+.container {
+  background: linear-gradient(135deg,
+      light-dark(hsl(218, 100%, 98%), hsl(220, 49%, 8%)) 0%,
+      light-dark(hsl(219, 100%, 95%), hsl(221, 47%, 15%)) 50%,
+      light-dark(hsl(223, 100%, 92%), hsl(221, 45%, 24%)) 100%);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: calc(var(--scale) * 60px);
+  height: calc(var(--scale) * 34px);
+}
+
+.switch #input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #2196f3;
+  transition: 0.4s;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sun-moon {
+  position: absolute;
+  content: "";
+  height: calc(var(--scale) * 26px);
+  width: calc(var(--scale) * 26px);
+  left: calc(var(--scale) * 4px);
+  bottom: calc(var(--scale) * 4px);
+  background-color: yellow;
+  transition: 0.4s;
+}
+
+#input:checked+.slider {
+  background-color: black;
+}
+
+#input:focus+.slider {
+  box-shadow: 0 0 calc(var(--scale) * 1px) #2196f3;
+}
+
+#input:checked+.slider .sun-moon {
+  transform: translateX(calc(var(--scale) * 26px));
+  background-color: white;
+  animation: rotate-center 0.6s ease-in-out both;
+}
+
+.moon-dot {
+  opacity: 0;
+  transition: 0.4s;
+  fill: gray;
+}
+
+#input:checked+.slider .sun-moon .moon-dot {
+  opacity: 1;
+}
+
+.slider.round {
+  border-radius: calc(var(--scale) * 34px);
+}
+
+.slider.round .sun-moon {
+  border-radius: 50%;
+}
+
+#moon-dot-1 {
+  left: calc(var(--scale) * 10px);
+  top: calc(var(--scale) * 3px);
+  position: absolute;
+  width: calc(var(--scale) * 6px);
+  height: calc(var(--scale) * 6px);
+  z-index: 4;
+}
+
+#moon-dot-2 {
+  left: calc(var(--scale) * 2px);
+  top: calc(var(--scale) * 10px);
+  position: absolute;
+  width: calc(var(--scale) * 10px);
+  height: calc(var(--scale) * 10px);
+  z-index: 4;
+}
+
+#moon-dot-3 {
+  left: calc(var(--scale) * 16px);
+  top: calc(var(--scale) * 18px);
+  position: absolute;
+  width: calc(var(--scale) * 3px);
+  height: calc(var(--scale) * 3px);
+  z-index: 4;
+}
+
+#light-ray-1,
+#light-ray-3,
+#light-ray-2 {
+  position: absolute;
+  z-index: -1;
+  fill: white;
+  opacity: 10%;
+}
+
+#light-ray-1 {
+  left: calc(var(--scale) * -8px);
+  top: calc(var(--scale) * -8px);
+  width: calc(var(--scale) * 43px);
+  height: calc(var(--scale) * 43px);
+}
+
+#light-ray-2 {
+  left: -50%;
+  top: -50%;
+  width: calc(var(--scale) * 55px);
+  height: calc(var(--scale) * 55px);
+}
+
+#light-ray-3 {
+  left: calc(var(--scale) * -18px);
+  top: calc(var(--scale) * -18px);
+  width: calc(var(--scale) * 60px);
+  height: calc(var(--scale) * 60px);
+}
+
+.cloud-light,
+.cloud-dark {
+  position: absolute;
+  animation-name: cloud-move;
+  animation-duration: 6s;
+  animation-iteration-count: infinite;
+}
+
+.cloud-light {
+  fill: #eee;
+}
+
+.cloud-dark {
+  fill: #ccc;
+  animation-delay: 1s;
+}
+
+#cloud-1 {
+  left: calc(var(--scale) * 30px);
+  top: calc(var(--scale) * 15px);
+  width: calc(var(--scale) * 40px);
+}
+
+#cloud-2 {
+  left: calc(var(--scale) * 44px);
+  top: calc(var(--scale) * 10px);
+  width: calc(var(--scale) * 20px);
+}
+
+#cloud-3 {
+  left: calc(var(--scale) * 18px);
+  top: calc(var(--scale) * 24px);
+  width: calc(var(--scale) * 30px);
+}
+
+#cloud-4 {
+  left: calc(var(--scale) * 36px);
+  top: calc(var(--scale) * 18px);
+  width: calc(var(--scale) * 40px);
+}
+
+#cloud-5 {
+  left: calc(var(--scale) * 48px);
+  top: calc(var(--scale) * 14px);
+  width: calc(var(--scale) * 20px);
+}
+
+#cloud-6 {
+  left: calc(var(--scale) * 22px);
+  top: calc(var(--scale) * 26px);
+  width: calc(var(--scale) * 30px);
+}
+
+@keyframes cloud-move {
+  0% {
+    transform: translateX(0px);
+  }
+
+  40% {
+    transform: translateX(calc(var(--scale) * 4px));
+  }
+
+  80% {
+    transform: translateX(calc(var(--scale) * -4px));
+  }
+
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+.stars {
+  transform: translateY(calc(var(--scale) * -32px));
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.star {
+  fill: white;
+  position: absolute;
+  transition: 0.4s;
+  animation-name: star-twinkle;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+}
+
+#input:checked+.slider .stars {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+#star-1 {
+  width: calc(var(--scale) * 20px);
+  top: calc(var(--scale) * 2px);
+  left: calc(var(--scale) * 3px);
+  animation-delay: 0.3s;
+}
+
+#star-2 {
+  width: calc(var(--scale) * 6px);
+  top: calc(var(--scale) * 16px);
+  left: calc(var(--scale) * 3px);
+}
+
+#star-3 {
+  width: calc(var(--scale) * 12px);
+  top: calc(var(--scale) * 20px);
+  left: calc(var(--scale) * 10px);
+  animation-delay: 0.6s;
+}
+
+#star-4 {
+  width: calc(var(--scale) * 18px);
+  top: calc(var(--scale) * 0px);
+  left: calc(var(--scale) * 18px);
+  animation-delay: 1.3s;
+}
+
+@keyframes star-twinkle {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.2);
+  }
+
+  80% {
+    transform: scale(0.8);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

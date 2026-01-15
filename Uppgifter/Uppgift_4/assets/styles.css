@@ -1,0 +1,42 @@
+body{
+    margin: 0rem;
+    padding: 0rem;
+    background-color: var(--clr-bg-dark);
+    color: var(--clr-text);
+}
+
+main{
+    margin: 2rem;
+    font-size: 24px;
+}
+
+img {
+    display: block;
+    object-fit: cover;
+    max-width: 100%;
+    margin-bottom: 2.5rem;
+}
+.agera{
+    border-radius: 2.5rem;
+    width: 500px;
+    margin-top: 5rem;
+    
+    
+}
+.regera{
+    border: 5px solid var(--clr-border);
+    width: 490px;
+}
+.gemera{
+    display: inline-block;
+    width: 200px;
+    vertical-align: middle;
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+iframe{
+    height: 315px;
+    width:  560px;
+    border: none;
+}

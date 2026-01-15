@@ -1,0 +1,287 @@
+/****************************************
+ * Struktur: 
+ * 1) base 
+ * 2) layout/containers
+ * 3) typsnitt/stilar 
+ * 4) kort (cards) 
+ * 5) bilder 
+ * 6) animationer/övergångar 
+ * 7) responsivitet
+ ****************************************/
+ 
+/* ==========================
+   base
+   ========================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: 5rem;
+  min-height: 100vh;
+  background: var(--clr-bg-dark);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: var(--ff-secondary);
+  font-size: var(--menu-item-size);
+  color: var(--clr-text);
+
+  animation: fadeIn 300ms ease-in-out;
+}
+
+
+/* ==========================
+   Layout / main container
+   ========================== */
+
+section {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  margin-inline: max(calc(1rem + 20%), 15%);
+  padding-inline: 1rem;
+  text-align: left;
+}
+
+/* ==========================
+   Text styles
+   ========================== */
+
+.heading {
+  color: var(--clr-heading-text);
+  font-size: large;
+  font-weight: 700;
+}
+
+h1,h2,h3,h4,h5,h6 { 
+    font-family: var(--ff-primary); }
+
+p { color: var(--clr-text); }
+
+.italic { font-style: italic; }
+
+.bold { font-weight: 700; }
+
+
+/* ==========================
+   Card uppgift/projekt styles
+   ========================== */
+
+.uppgift-card, .uppgift-card:visited {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr;
+  color: var(--clr-text);
+  min-height: 10rem;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--border-radius);
+  background-color: var(--clr-bg);
+  text-decoration: none;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow)
+}
+
+.card-div { padding: 1rem; min-height: 10rem; }
+
+/*===========================
+   Hover och fokus effekter
+   ========================== */
+
+.uppgift-card {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.uppgift-card:hover, .uppgift-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  background-color: var(--clr-bg-highlight);
+}
+
+.hidden{
+  opacity: 0;
+  transition: var(--transition-slow);
+}
+.uppgift-card:hover .hidden{
+  opacity: 1;
+  transition: var(--transition-slow);
+}
+
+/* ==========================
+   Sid-in-laddnings animation
+   ========================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ==========================
+   Image styles
+   ========================== */
+
+.card-img {
+  max-width: 100%;
+  object-position: left;
+  border-top-right-radius: 0.38rem;
+  border-bottom-right-radius: 0.38rem;
+  width: 100%;
+  height: 12rem;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* ==========================
+   Button styles
+   ========================== */
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  background-color: var(--clr-button);
+  color: var(--clr-heading-text);
+  text-decoration: none;
+  border-radius: var(--border-radius);
+  transition: background-color 200ms ease-in-out, transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+  cursor: pointer;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--clr-button);
+  outline-offset: 3px;
+}
+
+.button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================
+   Hero Section styles
+   ========================== */
+
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 6.7rem;
+  text-align: center;
+  margin-bottom: 10rem;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero-content h1 {
+  font-size: 3em;
+  color: var(--clr-heading-text);
+  margin-bottom: 0.5rem;
+}
+
+.hero-content .sub-heading {
+  font-size: 1.5em;
+  color: var(--clr-text);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+
+
+/* Responsivitet för Hero Section */
+@media (min-width: 901px) {
+  .hero-section {
+    flex-direction: row;
+    text-align: left;
+    justify-content: space-around;
+  }
+  .hero-image {
+    order: 2;
+  }
+}
+
+/* Mobil */
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.5em;
+  }
+  .hero-content .sub-heading {
+    font-size: 1.2em;
+  }
+}
+
+
+/* ==========================
+   About Section styles
+   ========================== */
+.about-section {
+  padding-block: 3rem;
+  max-width: 900px;
+  margin-inline: calc(auto + 1rem);
+  padding-inline: 1rem;
+}
+
+.about-section h2 {
+  font-size: 2.5em;
+  color: var(--clr-heading-text);
+  margin-bottom: 1rem;
+}
+
+.about-section p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: var(--clr-text);
+}
+
+
+
+/* ==========================
+   Footer styles
+   ========================== */
+
+footer {
+  margin-top: 10rem;
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+
+/* ==========================
+   Responsivitet (cards + layout)
+   ========================== */
+
+/* liten desktop */
+
+@media (max-width: 901px) {
+  section {
+    margin-inline: calc(1rem + 8%);
+  }
+  .uppgift-card { grid-template-columns: 1fr; align-items: stretch; }
+  .card-img { height: 12rem; border-radius: 0 0 var(--border-radius) var(--border-radius); }
+
+}
+
+/* Mobil */
+
+@media (max-width: 768px) {
+  section { margin-inline: 1rem; }
+  .uppgift-card { grid-template-columns: 1fr; align-items: stretch; }
+  .card-img { height: 10rem; border-radius: 0 0 var(--border-radius) var(--border-radius); }
+}

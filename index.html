@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webbutveckling</title>
+
+  <link rel="stylesheet" href="/assets/css/variabler.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/nav-style.css">
+
+  <script src="/assets/js/menu.js"></script>
+  <script src="assets/js/animations.js" defer></script>
+
+</head>
+
+<body>
+  <nav>
+    <div class="flex-layout">
+      <span class="logo-brand">Webbutveckling</span>
+
+      <!-- knappen tagen från nätet https://codepen.io/fbernack/pen/myePZYR-->
+      <label class="switch">
+        <input id="input" type="checkbox" checked="darkTheme" />
+        <div class="slider round">
+          <div class="sun-moon">
+            <svg id="moon-dot-1" class="moon-dot" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg id="moon-dot-2" class="moon-dot" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg id="moon-dot-3" class="moon-dot" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg id="light-ray-1" class="light-ray" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg id="light-ray-2" class="light-ray" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg id="light-ray-3" class="light-ray" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+
+            <svg id="cloud-1" class="cloud-dark" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg id="cloud-2" class="cloud-dark" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg id="cloud-3" class="cloud-dark" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg id="cloud-4" class="cloud-light" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg id="cloud-5" class="cloud-light" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+            <svg id="cloud-6" class="cloud-light" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="50"></circle>
+            </svg>
+          </div>
+          <div class="stars">
+            <svg id="star-1" class="star" viewBox="0 0 20 20">
+              <path
+                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z">
+              </path>
+            </svg>
+            <svg id="star-2" class="star" viewBox="0 0 20 20">
+              <path
+                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z">
+              </path>
+            </svg>
+            <svg id="star-3" class="star" viewBox="0 0 20 20">
+              <path
+                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z">
+              </path>
+            </svg>
+            <svg id="star-4" class="star" viewBox="0 0 20 20">
+              <path
+                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z">
+              </path>
+            </svg>
+          </div>
+        </div>
+      </label>
+    </div>
+
+    <div class="flex-layout">
+      <ul class="primary-navigation" id="primary-navigation">
+        <li><a class="nav-link" href="/index.html">Hem</a></li>
+        <li class="dropdown">
+          <a class="nav-link" href="#">Portfolio</a>
+          <ul>
+            <li><a class="nav-link" href="/portfolio.html">Visa Allt</a></li>
+            <li class="dropdown">
+              <a class="nav-link" href="#">Uppgifter</a>
+              <ul>
+                <li><a class="nav-link" href="/Uppgifter/Uppgift_1/uppgift1.html">Uppgift 1: Hello world</a></li>
+                <li><a class="nav-link" href="/Uppgifter/Uppgift_2/uppgift2.html">Uppgift 2:Grundläggande element</a>
+                </li>
+                <li><a class="nav-link" href="/Uppgifter/Uppgift_3/uppgift3.html">Uppgift 3: Sökvägar & länkar</a></li>
+                <li><a class="nav-link" href="/Uppgifter/Uppgift_4/uppgift4.html">Uppgift 4: Img & Video</a></li>
+                <li><a class="nav-link" href="/Uppgifter/Uppgift_5/uppgift5.html">Uppgift 5: Flexbox</a></li>
+                <li><a class="nav-link" href="/Uppgifter/Uppgift_6/uppgift6.html">Uppgift 6: CSS Grid</a></li>
+                <li><a class="nav-link" href="/Uppgifter/Uppgift_7/uppgift7.html">Uppgift 7: Template</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a class="nav-link" href="#">Projekt</a>
+              <ul>
+                <li><a class="nav-link" href="/portfolio.html">Projekt 1</a></li>
+                <li><a class="nav-link" href="#">Större Projekt 2</a></li>
+                <li><a class="nav-link" href="#">Största Projekt 3</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="/about.html">Om</a></li>
+      </ul>
+    </div>
+
+    <button class="hamburger-button" id="hamburger-button" aria-label="hamburger-button" aria-expanded="false">
+      <svg fill="var(--clr-secondary)" class="icon-hamburger" viewbox="0 0 100 100" width="32">
+        <rect class="line top" width="90" height="3" x="5" y="30" rx="2"></rect>
+        <rect class="line middle" width="90" height="3" x="5" y="50" rx="2"></rect>
+        <rect class="line bottom" width="50" height="3" x="45" y="70" rx="2"></rect>
+      </svg>
+    </button>
+  </nav>
+
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1>Hej</h1>
+        <p class="sub-heading">Mit namn är Isak Gellerstam</p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum cum debitis exercitationem voluptas, nobis
+          inventore ipsam tempora sed aperiam nulla in, atque a nisi aliquid optio architecto cupiditate, saepe illo!
+        </p>
+        <a href="portfolio.html" class="button">Se Mina Projekt</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Utvalda Projekt</h2>
+
+      <a class="uppgift-card" href="Uppgifter/Uppgift_2/uppgift2.html">
+        <div class="card-div">
+          <span class="heading">Grundläggande element</span>
+          <p>
+            Uppgiften fokuserar på att bygga en webbsida med semantiska HTML-element <span class="hidden">som
+              header, main, section och footer, som är grundläggande element och inkludera en nav-meny i sidhuvudet.
+              Och styla en lista över de CSS-egenskaper du lärt dig.</span>
+          </p>
+        </div>
+        <img src="assets/img/Grundlägande-element.png" alt="bild på Uppgiften" class="card-img">
+      </a>
+
+      <a class="uppgift-card" href="Uppgifter/Uppgift_4/uppgift4.html">
+        <div class="card-div">
+          <span class="heading">Img & Video</span>
+          <p>
+            Den här lektionen fokuserar på att lägga in bilder med img-taggen och bädda in externt innehåll<span
+              class="hidden">,
+              som YouTube-videor, med hjälp av iframe. En central del är att lära sig grundläggande "best practice"
+              för att styla bilder responsivt med CSS (specifikt display: block, max-width: 100% och object-fit: cover)
+            </span>
+          </p>
+        </div>
+        <img src="assets/img/img-&-video.png" alt="bild på Uppgiften" class="card-img">
+      </a>
+
+      <a class="uppgift-card" href="Uppgifter/Uppgift_6/uppgift6.html">
+        <div class="card-div">
+          <span class="heading">CSS Grid</span>
+          <p class="reveal">
+            Denna uppgift visar grunderna i CSS Grid för tvådimensionella layouter<span class="hidden">
+              (både rader och kolumner). Huvuduppgiften är att replikera en specifik design utifrån en referensbild
+              i den bifogade zip-filen, där ni ska använda Grid för hela strukturen med undantag för nav-menyn.</span>
+          </p>
+        </div>
+        <img src="assets/img/CSS-grid.png" alt="bild på Uppgift 6" class="card-img">
+      </a>
+      <a href="portfolio.html" class="button" style="margin-top: 2rem;">Se Alla Projekt</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Isak</p>
+  </footer>
+
+</body>
+
+</html>
