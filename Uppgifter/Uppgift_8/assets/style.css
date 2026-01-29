@@ -1,0 +1,193 @@
+  *,
+  *::before,
+  *::after {
+      box-sizing: border-box;
+  }
+
+  body {
+      display: flex;
+
+      margin: 0;
+      width: 100%;
+      height: 100vh;
+
+
+  }
+
+  aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      white-space: nowrap;
+      padding-inline: 1rem;
+      margin-left: 2rem;
+      width: 30%;
+
+  }
+
+  .content {
+      display: grid;
+      place-items: center;
+      width: 70%;
+      height: 100%;
+  }
+
+
+
+  .parent {
+      position: relative;
+      width: 45%;
+      aspect-ratio: 1;
+      border: 2px solid var(--clr-border);
+      border-radius: 16px;
+
+      /* Set the background color for the gaps between the stripes */
+      background-color: var(--clr-bg-highlight);
+
+      /* Add stripes with a specific color */
+      background-image: repeating-linear-gradient(-45deg,
+              light-dark(hsla(219, 100%, 80%, 0.3), hsla(222, 27%, 43%, 0.4)),
+              /* Stripe color */
+              light-dark(hsla(219, 100%, 80%, 0.3), hsla(222, 27%, 43%, 0.4)) 10px,
+              transparent 5px,
+              transparent 15px);
+
+      box-shadow: inset 2px 2px 16px light-dark(hsla(0, 0%, 23%, 0.547), hsla(232, 88%, 3%, 0.122));
+      overflow: hidden;
+  }
+
+  .child {
+      display: grid;
+      place-content: center;
+
+      font-size: 1.3rem;
+
+      border: var(--border);
+
+      border-radius: 14px;
+
+      white-space: nowrap;
+
+      width: 50%;
+
+      aspect-ratio: 1;
+
+      box-shadow: 2px 2px 16px light-dark(hsla(0, 0%, 23%, 0.547), hsla(232, 88%, 3%, 0.122));
+  }
+
+  .title {
+      text-transform: uppercase;
+
+      color: var(--clr-bg-dark);
+      rotate: -50deg;
+
+      font-size: clamp(0.1rem, 7.5vh, 7.5rem);
+      /* clamp är responsivt. börja med det minsta värdet du kan tänka dig, det optimala och sedan det största. vh = viewport height  alltså procentuell höjd av skärmen */
+
+      text-shadow: 4px 4px light-dark(hsl(232 88% 3%), hsl(221 89% 92%));
+  }
+
+
+
+
+  /* Animations */
+
+  /* 
+EGENSKAPER:
+background-color: gray;
+transition: transform 1s;              <-- muy importante!
+color: blue;
+transform: translateX(0) translateY(0)
+scale: 110%;
+rotate: 1 0 1 120deg;
+width
+height
+animation: regelnamn millisekunder;
+
+REGLER:
+@keyframes namn
+
+Kom ihåg: om du vill påverka en underliggande tagg (t.ex. .child) skriv i ".parent:hover .child {  } "
+*/
+
+
+
+  .child {
+      background: var(--clr-bg);
+  }
+
+
+  .parent:hover>.child {
+      animation: infinite rotate 4s;
+  }
+
+
+
+
+  /* keyframe-regler du kan prova 
+   aktivera genom att skriva animation: regelnamn millisekunder;
+   i den sak som ska animeras.
+*/
+
+  @keyframes rotate {
+      0% {
+          transform: translateX(0) translateY(0);
+
+      }
+
+      25% {
+          transform: translateX(100%) translateY(0);
+          background-color: var(--clr-bg-dark);
+
+      }
+
+      50% {
+          transform: translateX(100%) translateY(100%);
+          background-color: var(--clr-navbar);
+
+      }
+
+      75% {
+          transform: translateX(0) translateY(100%);
+          background-color: var(--clr-highlight);
+      }
+
+      100% {
+          transform: translateX(0) translateY(0);
+      }
+  }
+
+
+  @media (max-width: 901px) {
+
+      aside {
+          opacity: 0;
+      }
+  }
+
+
+
+  .content-2 {
+    width: 70%;
+    height: 70% ;
+    margin: auto;
+    animation: sid-start 4s linear 500ms both;
+    display: grid;
+    place-items: center;
+  }
+
+
+  @keyframes sid-start {
+      from {
+          opacity: 0;
+        transform: scale(0.5);
+      }
+
+      to {
+          opacity: 1;
+          transform: scale(1);
+      }
+  }
+

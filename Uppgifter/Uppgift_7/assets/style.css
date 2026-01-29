@@ -1,0 +1,39 @@
+:root {
+    --clr-bg-dark: light-dark(hsl(221 89% 92%), hsl(232 88% 3%));
+    --clr-bg: light-dark(hsl(221 100% 98%), hsl(225 67% 8%));
+    --clr-bg-highlight: light-dark(hsl(221 100% 100%), hsl(222 45% 10%));
+    --clr-button: light-dark(hsl(200, 100%, 71%), hsl(222, 47%, 55%));
+}
+
+body {
+    height: 100dvh;
+}
+
+.parent {
+    background-color:var(--clr-bg-highlight);
+    padding: 20px;
+    width: 500px;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.box {
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.one {
+    background-color:var(--clr-bg-dark);
+}
+
+.two {
+    background-color:var(--clr-bg);
+}
+
+.three {
+    background-color:var(--clr-button);
+}

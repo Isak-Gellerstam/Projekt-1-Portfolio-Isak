@@ -160,6 +160,16 @@ li ul li a {
   border-top: 1px solid var(--clr-line);
 }
 
+.dropdown .dropdown .dropdown::after {
+  content: none;
+}
+
+.dropdown ul .dropdown ul .dropdown {
+  border-top: none;
+}
+
+
+
 /* ==========================
     ¤) mobil
    ========================== */

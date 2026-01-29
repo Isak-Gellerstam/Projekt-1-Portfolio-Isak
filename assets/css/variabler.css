@@ -12,6 +12,7 @@
   
 
   --clr-border: light-dark(hsl(222 27% 75%), hsl(222 34% 20%));
+  --border: 1px solid var(--clr-border);
 
 
   /* button color */
