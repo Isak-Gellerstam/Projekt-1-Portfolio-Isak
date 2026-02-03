@@ -47,12 +47,11 @@
   --transition: 250ms ease-in-out;
   --transition-slow: 300ms ease-in-out;
 
-
   /*========
       nav
     ========*/
 
-
+    
   /* navbar / dropdown */
   --clr-navbar: light-dark(hsl(200, 100%, 71%), hsl(225 67% 12%));
   --clr-dropdown-background:light-dark(hsl(200, 100%, 71%), hsl(225 67% 12%));
