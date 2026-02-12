@@ -1,0 +1,22 @@
+main{
+    margin: 0;
+    padding: 0;
+}
+
+.element-egenskaper{
+    margin: 0;
+    padding: 0;
+    display: grid;
+    }
+
+p {
+    padding: 1rem;
+    border-bottom: solid 1px white;
+    border-top: solid 1px white;    
+    margin: 0;
+    padding: 2rem;
+}
+
+.element{
+    display: flex;  
+}
