@@ -250,9 +250,9 @@ p { color: var(--clr-text); }
 
 
 
-/* ==========================
+/* =============
    Footer styles
-   ========================== */
+   ============= */
 
 footer {
   margin-top: 10rem;
@@ -263,9 +263,9 @@ footer {
 }
 
 
-/* ==========================
+/* ==============================
    Responsivitet (cards + layout)
-   ========================== */
+   ============================== */
 
 /* liten desktop */
 
@@ -284,4 +284,35 @@ footer {
   section { margin-inline: 1rem; }
   .uppgift-card { grid-template-columns: 1fr; align-items: stretch; }
   .card-img { height: 10rem; border-radius: 0 0 var(--border-radius) var(--border-radius); }
+}
+
+
+
+/* ================
+   skip link 
+   ================*/
+
+.skip-link{
+  position: fixed;
+  top: 0;
+
+
+
+  background-color: var(--clr-bg-ascent);
+  color: ;
+
+  border: var(--border);
+
+  width: 100%;
+
+  padding: 1rem;
+
+  z-index: 1001;
+
+  translate: 0 -100%;
+  transition: translate 250ms ease-in-out;
+}
+
+.skip-link:focus{
+  translate: 0;
 }

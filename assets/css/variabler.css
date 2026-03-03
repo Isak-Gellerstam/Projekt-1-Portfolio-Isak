@@ -7,12 +7,13 @@
   --clr-bg-dark: light-dark(hsl(221 89% 92%), hsl(232 88% 3%));
   --clr-bg: light-dark(hsl(221 100% 98%), hsl(225 67% 8%));
   --clr-bg-highlight: light-dark(hsl(221 100% 100%), hsl(222 45% 10%));
+  --clr-bg-ascent: light-dark(hsl(195, 67%, 67%), hsl(210, 58%, 14%));
 
   --clr-highlight:light-dark(hsl(221 100% 95%),hsl(222 27% 43%) );
   
 
   --clr-border: light-dark(hsl(222 27% 75%), hsl(222 34% 20%));
-  --border: 1px solid var(--clr-border);
+  --border: 1px solid var(--clr-border);  
 
 
   /* button color */

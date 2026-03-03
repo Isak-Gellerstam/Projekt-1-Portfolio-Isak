@@ -1,22 +1,51 @@
-main{
+main, body{
     margin: 0;
     padding: 0;
 }
 
+
+
+header{
+    padding-top: 56px;
+    background-color: var(--clr-bg-ascent);
+}
+
+.hero-grunderna{
+    padding-block: 2rem;
+    margin-bottom: 3rem;
+}
+
+.hero-img-grunderna{
+    display: block;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+}
+
+
+
+section{
+  margin-inline: max(calc(1rem + 18%), 10%);
+
+}
 .element-egenskaper{
     margin: 0;
     padding: 0;
     display: grid;
+
     }
 
 p {
-    padding: 1rem;
-    border-bottom: solid 1px white;
-    border-top: solid 1px white;    
     margin: 0;
-    padding: 2rem;
 }
 
 .element{
-    display: flex;  
+    padding-inline: 1rem;
+    padding-block: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 5fr;  
+    border-bottom:var(--border) ;
+    gap: 1rem;
 }
+
+
