@@ -1,29 +1,29 @@
 :root {
   /* text and UI colors */
-  --clr-text: light-dark(hsl(222 34% 32%), hsl(221 51% 74%));
-  --clr-heading-text: light-dark(hsl(232 92% 8%), hsl(221 100% 93%));
+  --clr-text: hsl(221 51% 74%);
+  --clr-heading-text: hsl(221 100% 93%);
   
 
-  --clr-bg-dark: light-dark(hsl(221 89% 92%), hsl(232 88% 3%));
-  --clr-bg: light-dark(hsl(221 100% 98%), hsl(225 67% 8%));
-  --clr-bg-highlight: light-dark(hsl(221 100% 100%), hsl(222 45% 10%));
-  --clr-bg-ascent: light-dark(hsl(195, 67%, 67%), hsl(210, 58%, 14%));
+  --clr-bg-dark: hsl(232 88% 3%);
+  --clr-bg: hsl(225 67% 8%);
+  --clr-bg-highlight: hsl(222 45% 10%);
+  --clr-bg-ascent: hsl(210, 58%, 14%);
 
-  --clr-highlight:light-dark(hsl(221 100% 95%),hsl(222 27% 43%) );
+  --clr-highlight: hsl(222 27% 43%);
   
 
-  --clr-border: light-dark(hsl(222 27% 75%), hsl(222 34% 20%));
+  --clr-border: hsl(222 34% 20%);
   --border: 1px solid var(--clr-border);  
 
 
   /* button color */
-  --clr-button: light-dark(hsl(200, 100%, 71%), hsl(222, 47%, 55%));
+  --clr-button: hsl(222, 47%, 55%);
 
   /* footer */
   --footer-bg: linear-gradient(to bottom left, 
-  light-dark(hsl(221 89% 92%), hsl(232 88% 3%)),
-  light-dark(hsl(221 100% 98%), hsl(225 67% 8%)),
-  light-dark(hsl(221 100% 100%), hsl(222 45% 10%))) ;
+  hsl(232 88% 3%),
+  hsl(225 67% 8%),
+  hsl(222 45% 10%)) ;
   
   --footer-text: var(--clr-heading-text);
 
@@ -54,10 +54,10 @@
 
     
   /* navbar / dropdown */
-  --clr-navbar: light-dark(hsl(200, 100%, 71%), hsl(225 67% 12%));
-  --clr-dropdown-background:light-dark(hsl(200, 100%, 71%), hsl(225 67% 12%));
+  --clr-navbar: hsl(225 67% 12%);
+  --clr-dropdown-background: hsl(225 67% 12%);
   
-  --clr-dropdown-background-mobile: light-dark(hsla(200, 90%, 60%, 0.25), hsla(225, 67%, 8%, 0.25));
+  --clr-dropdown-background-mobile: hsla(225, 67%, 8%, 0.25);
   
 
   --clr-hover: var(--clr-highlight);

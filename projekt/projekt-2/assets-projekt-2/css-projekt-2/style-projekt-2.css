@@ -3,12 +3,16 @@ main, body{
     padding: 0;
 }
 
-
-
 header{
     padding-top: 56px;
     background-color: var(--clr-bg-ascent);
 }
+
+p {
+    margin: 0;
+}
+
+/* grunderna */
 
 .hero-grunderna{
     padding-block: 2rem;
@@ -24,28 +28,122 @@ header{
 
 
 
-section{
-  margin-inline: max(calc(1rem + 18%), 10%);
-
+.page-container {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2dvw;
+    max-width: 80dvw;
+    margin-inline: auto;
+    padding-inline: 0rem;
+    align-items: start;
+    
 }
-.element-egenskaper{
+
+.sidebar-nav {
+    position: sticky;
+    top: 100px;
+    /* margin-left: auto; */
+    /* background-color: var(--clr-bg-ascent);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border: var(--border); */
+}
+
+.sidebar-nav h3 {
+    margin-top: 0;
+    border-bottom: var(--border);
+    padding-bottom: 0.5rem;
+}
+
+.sidebar-nav ul {
+    list-style: upper-roman;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li {
+    margin-block: 0.5rem;
+}
+
+.sidebar-nav a {
+    text-decoration: none;
+    color: var(--clr-text);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.sidebar-nav a:hover {
+    color: var(--clr-heading-text);
+}
+
+.grund-content {
+    margin: 0;
+    margin-bottom: 10rem;
+}
+
+.element-egenskaper {
     margin: 0;
     padding: 0;
     display: grid;
-
-    }
-
-p {
-    margin: 0;
 }
 
-.element{
+.element-egenskaper div:last-child{
+    border-bottom: var(--border);
+} 
+
+
+
+.element {
     padding-inline: 1rem;
     padding-block: 1rem;
     display: grid;
-    grid-template-columns: 1fr 5fr;  
-    border-bottom:var(--border) ;
+    grid-template-columns: 0.5fr 1.5fr;
+    width: 50dvw;
+    border-top: var(--border);
     gap: 1rem;
+
+}
+
+.grund-content h2, 
+.grund-content h3{
+    color: var(--clr-heading-text);
+    scroll-margin-top: 6rem;
+}
+
+.element p:first-child{
+    font-weight: bold;
+    color: var(--clr-heading-text);
 }
 
 
+@media (max-width: 800px) {
+    .page-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar-nav {
+        position: static;
+        margin-right: auto;
+    }
+
+    .element {
+        grid-template-columns: 1fr;
+        width: 80dvw;
+    }
+}
+
+/* Historia */
+
+
+.Historia-content{
+display:grid;
+align-items: center;
+margin-inline: auto;
+
+}
+
+.historia-section{
+    grid-template-columns: 1fr 1fr;
+    width: 70dvw;
+    gap: 1rem;
+}
