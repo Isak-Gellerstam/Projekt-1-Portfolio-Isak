@@ -8,7 +8,7 @@
  * 6) animationer/övergångar 
  * 7) responsivitet
  ****************************************/
- 
+
 /* ==========================
    base
    ========================== */
@@ -19,7 +19,10 @@
   box-sizing: border-box;
 }
 
-html, body { height: 100%; }
+html,
+body {
+  height: 100%;
+}
 
 body {
   margin: 0;
@@ -45,9 +48,10 @@ section {
   display: grid;
   justify-content: center;
   align-items: center;
-  width: auto;
-  margin-inline: max(calc(1rem + 20%), 15%);
-  padding-inline: 1rem;
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+  padding-inline: 2rem;
   text-align: left;
 }
 
@@ -61,21 +65,34 @@ section {
   font-weight: 700;
 }
 
-h1,h2,h3,h4,h5,h6 { 
-    font-family: var(--ff-primary); }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--ff-primary);
+}
 
-p { color: var(--clr-text); }
+p {
+  color: var(--clr-text);
+}
 
-.italic { font-style: italic; }
+.italic {
+  font-style: italic;
+}
 
-.bold { font-weight: 700; }
+.bold {
+  font-weight: 700;
+}
 
 
 /* ==========================
    Card uppgift/projekt styles
    ========================== */
 
-.uppgift-card, .uppgift-card:visited {
+.uppgift-card,
+.uppgift-card:visited {
   display: grid;
   grid-template-columns: 2.5fr 1fr;
   color: var(--clr-text);
@@ -88,7 +105,10 @@ p { color: var(--clr-text); }
   box-shadow: var(--shadow)
 }
 
-.card-div { padding: 1rem; min-height: 10rem; }
+.card-div {
+  padding: 1rem;
+  min-height: 10rem;
+}
 
 /*===========================
    Hover och fokus effekter
@@ -98,17 +118,19 @@ p { color: var(--clr-text); }
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
-.uppgift-card:hover, .uppgift-card:focus-within {
+.uppgift-card:hover,
+.uppgift-card:focus-within {
   transform: translateY(-6px);
   box-shadow: var(--shadow-hover);
   background-color: var(--clr-bg-highlight);
 }
 
-.hidden{
+.hidden {
   opacity: 0;
   transition: var(--transition-slow);
 }
-.uppgift-card:hover .hidden{
+
+.uppgift-card:hover .hidden {
   opacity: 1;
   transition: var(--transition-slow);
 }
@@ -118,8 +140,13 @@ p { color: var(--clr-text); }
    ========================== */
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* ==========================
@@ -177,9 +204,9 @@ p { color: var(--clr-text); }
   flex-direction: column;
   align-items: center;
   gap: 2rem;
-  padding-block: 6.7rem;
+  padding-block: clamp(2rem, 5vw, 6.7rem);
   text-align: center;
-  margin-bottom: 10rem;
+  margin-bottom: clamp(3rem, 5vw, 10rem);
 }
 
 .hero-content {
@@ -187,7 +214,7 @@ p { color: var(--clr-text); }
 }
 
 .hero-content h1 {
-  font-size: 3em;
+  font-size: clamp(2rem, 5vw, 3em);
   color: var(--clr-heading-text);
   margin-bottom: 0.5rem;
 }
@@ -208,6 +235,7 @@ p { color: var(--clr-text); }
     text-align: left;
     justify-content: space-around;
   }
+
   .hero-image {
     order: 2;
   }
@@ -219,6 +247,7 @@ p { color: var(--clr-text); }
   .hero-content h1 {
     font-size: 2.5em;
   }
+
   .hero-content .sub-heading {
     font-size: 1.2em;
   }
@@ -231,12 +260,13 @@ p { color: var(--clr-text); }
 .about-section {
   padding-block: 3rem;
   max-width: 900px;
-  margin-inline: calc(auto + 1rem);
-  padding-inline: 1rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
 }
 
+.about-section h1,
 .about-section h2 {
-  font-size: 2.5em;
+  font-size: clamp(1.8rem, 4vw, 2.5em);
   color: var(--clr-heading-text);
   margin-bottom: 1rem;
 }
@@ -255,7 +285,7 @@ p { color: var(--clr-text); }
    ============= */
 
 footer {
-  margin-top: 10rem;
+  margin-top: clamp(3rem, 5vw, 10rem);
   text-align: center;
   padding: 2rem 1rem;
   background: var(--footer-bg);
@@ -270,20 +300,44 @@ footer {
 /* liten desktop */
 
 @media (max-width: 901px) {
-  section {
-    margin-inline: calc(1rem + 8%);
+  .uppgift-card {
+    grid-template-columns: 1fr;
+    align-items: stretch;
   }
-  .uppgift-card { grid-template-columns: 1fr; align-items: stretch; }
-  .card-img { height: 12rem; border-radius: 0 0 var(--border-radius) var(--border-radius); }
 
+  .card-img {
+    height: 12rem;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+  }
 }
 
 /* Mobil */
 
 @media (max-width: 768px) {
-  section { margin-inline: 1rem; }
-  .uppgift-card { grid-template-columns: 1fr; align-items: stretch; }
-  .card-img { height: 10rem; border-radius: 0 0 var(--border-radius) var(--border-radius); }
+  .hero-content .sub-heading {
+    font-size: 1.2em;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding-inline: 1rem;
+  }
+
+  .card-div {
+    padding: 0.75rem;
+    min-height: auto;
+  }
+
+  .card-img {
+    height: 8rem;
+  }
+
+  .button {
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
 }
 
 
@@ -292,7 +346,7 @@ footer {
    skip link 
    ================*/
 
-.skip-link{
+.skip-link {
   position: fixed;
   top: 0;
 
@@ -313,6 +367,6 @@ footer {
   transition: translate 250ms ease-in-out;
 }
 
-.skip-link:focus{
+.skip-link:focus {
   translate: 0;
 }

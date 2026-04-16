@@ -24,7 +24,7 @@ nav {
   gap: calc(var(--menu-item-size) + 3em);
 
   padding: calc(var(--menu-item-size) / 2) calc(var(--menu-item-size) * 1.5);
-  
+
   background: var(--clr-navbar);
   box-shadow: var(--clr-navbar-shadow);
 
@@ -171,27 +171,33 @@ li ul li a {
 
 
 /* ==========================
-    ¤) mobil
+    mobil
    ========================== */
 
 @media (max-width: 768px) {
 
   .dropdown:hover>ul,
-  .dropdown:focus-within>ul {
+  .dropdown:focus-within>ul,
+  .dropdown ul .dropdown:hover>ul,
+  .dropdown ul .dropdown:focus-within>ul {
+    display: none;
+  }
+
+  .dropdown.expanded>ul,
+  .dropdown ul .dropdown.expanded>ul {
     display: block;
     border-radius: var(--border-radius);
     border: none;
     width: 100%;
     position: static;
     box-shadow: none;
-    padding: 0;
-    background: var(--clr-dropdown-background-mobile)
-   }
+    padding-left: 1rem;
+    margin-left: 0;
+    background: var(--clr-dropdown-background-mobile);
+  }
 
-  .dropdown ul .dropdown:hover>ul,
-  .dropdown ul .dropdown:focus-within>ul {
+  .dropdown ul .dropdown.expanded>ul {
     position: static;
-
   }
 
   .dropdown .dropdown::after {
@@ -264,18 +270,3 @@ li ul li a {
     opacity: 0;
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

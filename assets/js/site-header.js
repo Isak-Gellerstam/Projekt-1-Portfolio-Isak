@@ -1,7 +1,7 @@
 class SiteHeader extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
-    <nav>
+    <nav aria-label="Huvudnavigering">
         <div class="flex-layout">
             <span class="logo-brand">Webbutveckling</span>
         </div>
@@ -41,7 +41,8 @@ class SiteHeader extends HTMLElement {
                                     <ul>
                                         <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-grunder.html">Grunderna</a></li>
                                         <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-historia.html">Historia</a></li>
-                                        <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-tillganglighet.html">Tillganglighet</a></li>
+                                        <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-tillganglighet.html">Tillgänglighet</a></li>
+                                        <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-DOM.html">Hur fungerar det?</a></li>
                                     </ul>
                                 </li>
                                 <li><a class="nav-link" href="#">Största Projekt 3</a></li>
@@ -53,8 +54,8 @@ class SiteHeader extends HTMLElement {
             </ul>
         </div>
 
-        <button class="hamburger-button" id="hamburger-button" aria-label="hamburger-button" aria-expanded="false">
-            <svg fill="var(--clr-secondary)" class="icon-hamburger" viewbox="0 0 100 100" width="32">
+        <button class="hamburger-button" id="hamburger-button" aria-label="Öppna meny" aria-expanded="false">
+            <svg aria-hidden="true" fill="var(--clr-secondary)" class="icon-hamburger" viewbox="0 0 100 100" width="32">
                 <rect class="line top" width="90" height="3" x="5" y="30" rx="2"></rect>
                 <rect class="line middle" width="90" height="3" x="5" y="50" rx="2"></rect>
                 <rect class="line bottom" width="50" height="3" x="45" y="70" rx="2"></rect>
@@ -86,6 +87,18 @@ class SiteHeader extends HTMLElement {
                 document.body.style.overflow = isOpened ? "hidden" : "";
                 if (iconHamburger) iconHamburger.classList.toggle("morphToClose");
                 btnHamburger.setAttribute("aria-expanded", isOpened);
+            });
+
+            // Logik för att fälla ut dropdowns via klick på mobil (istället för hover)
+            const dropdownToggles = this.querySelectorAll('.dropdown > a');
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768 && toggle.getAttribute('href') === '#') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggle.parentElement.classList.toggle('expanded');
+                    }
+                });
             });
 
             document.addEventListener("click", (e) => {

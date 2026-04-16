@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Lär dig hur Document Object Model (DOM) fungerar och varför det är viktigt för JavaScript och webbutveckling.">
+    <title>Hur fungerar det? - DOM</title>
+
+    <link rel="stylesheet" href="/assets/css/variabler.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/nav-style.css">
+    <link rel="stylesheet" href="assets-projekt-2/css-projekt-2/style-projekt-2.css">
+
+    <script src="/assets/js/site-header.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
+
+    <site-header></site-header>
+
+    <header>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Hur fungerar det? (DOM)</h1>
+                <p class="sub-heading">En introduktion till Document Object Model och hur webbläsaren förstår HTML-kod.
+                </p>
+            </div>
+            <div>
+                <img class="hero-img" src="/projekt/projekt-2/assets-projekt-2/img-projekt-2/dom.webp"
+                    alt="Illustration av DOM-trädets struktur">
+            </div>
+        </section>
+    </header>
+
+    <main id="main-content">
+        <article class="content-sections">
+
+            <section class="content-block">
+                <div class="text-content">
+                    <h2>Vad är DOM?</h2>
+                    <p>DOM står för <strong>Document Object Model</strong>. Det är ett programmeringsgränssnitt (API)
+                        för HTML- och XML-dokument. DOM representerar webbsidan så att program (som JavaScript) kan läsa
+                        och ändra dokumentets struktur, stil och innehåll dynamiskt.</p>
+                </div>
+                <img src="/projekt/projekt-2/assets-projekt-2/img-projekt-2/dom-API.png"
+                    alt="Illustration av vad DOM är">
+            </section>
+
+            <section class="content-block">
+                <div class="text-content">
+                    <h2>Hur byggs DOM-trädet upp?</h2>
+                    <p>När en webbläsare laddar en webbsida, läser den HTML-koden top-down och skapar en intern
+                        representation av den. Denna representation struktureras logiskt som ett "träd" av
+                        objekt - vilket kallas för DOM-trädet. Längst upp finnsDocument-objektet, sedan
+                        kommer roten &lt;html&gt;, därefter grenar trädet oftast ut sig i
+                        &lt;head&gt; och &lt;body&gt;, och slutligen vidare till alla andra
+                        element på sidan.
+                    </p>
+                </div>
+                <img src="/projekt/projekt-2/assets-projekt-2/img-projekt-2/dom-tree.png"
+                    alt="Illustration av DOM-trädet">
+            </section>
+
+            <section class="content-block">
+                <div class="text-content">
+                    <h2>Noder (Nodes)</h2>
+                    <p>I DOM-trädet kallas varje enskild del för en "nod". Det finns olika typer av noder:</p>
+                    <ul>
+                        <li><strong>Elementnoder:</strong> Själva HTML-taggarna som &lt;div&gt;,
+                            &lt;p&gt;, &lt;h1&gt;.
+                        </li>
+                        <li><strong>Textnoder:</strong> Den faktiska texten som finns inuti ett element.</li>
+                        <li><strong>Attributnoder:</strong> Elementens egenskaper och attribut, såsom id,
+                            class, eller href.
+                        </li>
+                    </ul>
+                </div>
+                <img src="/projekt/projekt-2/assets-projekt-2/img-projekt-2/dom-node.png"
+                    alt="Illustration av noder i DOM">
+            </section>
+
+            <section class="content-block">
+                <div class="text-content">
+                    <h2>Varför är DOM så viktigt för JavaScript?</h2>
+                    <p>Utan DOM skulle JavaScript inte ha någon aning om webbsidans existens. Programmeringsspråket
+                        använder DOM som en bro för att kommunicera med dokumentet:</p>
+                    <ul>
+                        <li>Ändra alla HTML-element och deras attribut.</li>
+                        <li>Ändra alla CSS-stilar och animationer.</li>
+                        <li>Ta bort befintliga element eller lägga till nya noder i strukturen.</li>
+                        <li>Fånga upp och reagera på händelser (events) som användaren utför, t.ex. klick eller
+                            tangentbordsinmatning.</li>
+                    </ul>
+                </div>
+                <img src="/projekt/projekt-2/assets-projekt-2/img-projekt-2/dom-js.png"
+                    alt="Illustration av JavaScript och DOM">
+            </section>
+
+        </article>
+    </main>
+</body>
+
+</html>
