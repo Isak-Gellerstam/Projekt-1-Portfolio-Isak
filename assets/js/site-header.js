@@ -41,6 +41,7 @@ class SiteHeader extends HTMLElement {
                                     <ul>
                                         <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-grunder.html">Grunderna</a></li>
                                         <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-historia.html">Historia</a></li>
+                                        <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-tillganglighet.html">Tillganglighet</a></li>
                                     </ul>
                                 </li>
                                 <li><a class="nav-link" href="#">Största Projekt 3</a></li>

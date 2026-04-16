@@ -15,6 +15,11 @@
   --clr-border: hsl(222 34% 20%);
   --border: 1px solid var(--clr-border);  
 
+  --hero-bg: linear-gradient(to top right, 
+  hsl(232 88% 3%),
+  hsl(225 67% 8%),
+  hsl(222 45% 10%)) ;
+
 
   /* button color */
   --clr-button: hsl(222, 47%, 55%);

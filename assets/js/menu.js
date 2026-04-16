@@ -1,29 +1,10 @@
-// jord med hjälp av AI
+// gjord med hjälp av AI
 
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
     const primaryNavigation = document.getElementById("primary-navigation");
     const btnHamburger = document.getElementById("hamburger-button");
-    const themeCheckbox = document.getElementById("input");
-
-    // --- Theme Persistence Logic ---
-    if (themeCheckbox) {
-        // 1. Load saved theme
-        const savedTheme = localStorage.getItem("theme");
-        if (savedTheme === "dark") {
-            themeCheckbox.checked = true;
-        } else if (savedTheme === "light") {
-            themeCheckbox.checked = false;
-        }
-        // If no saved theme, it defaults to the HTML 'checked' state (currently dark)
-
-        // 2. Save theme on toggle
-        themeCheckbox.addEventListener("change", () => {
-            const theme = themeCheckbox.checked ? "dark" : "light";
-            localStorage.setItem("theme", theme);
-        });
-    }
 
     // 1. Safety Check: Only run if elements exist
     if (primaryNavigation && btnHamburger) {

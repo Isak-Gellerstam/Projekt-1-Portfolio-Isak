@@ -5,27 +5,54 @@ main, body{
 
 header{
     padding-top: 56px;
-    background-color: var(--clr-bg-ascent);
+    background-image: var(--hero-bg);
 }
 
 p {
     margin: 0;
 }
 
-/* grunderna */
-
-.hero-grunderna{
-    padding-block: 2rem;
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 2rem;
+    align-items: center;
+    padding-block: 4rem;
     margin-bottom: 3rem;
 }
 
-.hero-img-grunderna{
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.sub-heading {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--clr-text);
+    opacity: 0.9;
+}
+
+.hero-img {
     display: block;
     max-width: 100%;
+    height: auto;
     object-fit: cover;
     border-radius: var(--border-radius);
 }
 
+@media (max-width: 768px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-block: 2rem;
+    }
+}
+
+
+/* =========
+   grunderna 
+   =========*/
 
 
 .page-container {
@@ -132,18 +159,80 @@ p {
     }
 }
 
-/* Historia */
+/* ========
+   Historia
+   ======== */
 
-
-.Historia-content{
-display:grid;
-align-items: center;
-margin-inline: auto;
-
+.Historia-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    padding-block: 4rem;
+    margin-inline: auto;
 }
 
-.historia-section{
-    grid-template-columns: 1fr 1fr;
-    width: 70dvw;
-    gap: 1rem;
+.historia-section {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+
+/* Skapa varannan-effekt: Bild till vänster på jämna rader */
+.historia-section:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.historia-section div {
+    flex: 1;
+}
+
+.historia-section h3 {
+    color: var(--clr-heading-text);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+}
+
+.historia-section p {
+    line-height: 1.7;
+    color: var(--clr-text);
+}
+
+.historia-section img {
+    flex: 1;
+    max-width: 450px;
+    width: 100%;
+    height: auto;
+    /* border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: var(--border); */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    object-fit: cover;
+}
+
+.historia-section img:hover {
+    transform: scale(1.02);
+}
+
+/* =============
+   Responsivitet
+   ============= */
+
+@media (max-width: 768px) {
+    .historia-section, 
+    .historia-section:nth-child(even) {
+        flex-direction: column; /* Stapla bild och text på varandra */
+        text-align: left;
+        gap: 1.5rem;
+    }
+
+    .historia-section img {
+        max-width: 100%; /* Låt bilden ta upp hela bredden på mobilen */
+    }
+
+    .Historia-content {
+        padding-inline: 1.5rem;
+        gap: 5rem;
+    }
 }
