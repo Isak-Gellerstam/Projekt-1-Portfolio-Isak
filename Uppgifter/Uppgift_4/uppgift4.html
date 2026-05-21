@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Uppgift 4 om bilder, alt-texter och inbäddad video i HTML.">
     <title>Uppgift 4</title>
 
     <link rel="stylesheet" href="/assets/css/variabler.css">
@@ -10,30 +11,36 @@
     
     <link rel="stylesheet" href="assets/styles.css">
 
-    <script src="/assets/js/site-header.js"></script>
+    <script src="/assets/js/site-header.js" defer></script>
+    <script src="/assets/js/site-footer.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
     <site-header></site-header>
-    <main>
-        <img class="agera" src="img/agera.jpg" alt="Koenigsegg Agera">
-        <img class="regera" src="img/regera.jpg" alt="Koenigsegg Regera">
+    <main id="main-content">
+        <h1 class="visually-hidden">Uppgift 4: Bilder och video</h1>
+        <img class="agera" src="img/agera.jpg" alt="Koenigsegg Agera" width="1280" height="853" decoding="async">
+        <img class="regera" src="img/regera.jpg" alt="Koenigsegg Regera" width="800" height="727" loading="lazy" decoding="async">
         <div>
             <p>
                 En bild på en Gemera
-                <a href="https://en.wikipedia.org/wiki/Koenigsegg_Gemera" target="_blank" >
-                    <img class="gemera" src="img/gemera.jpg" alt="Koenigsegg Gemera"></a>
+                <a href="https://en.wikipedia.org/wiki/Koenigsegg_Gemera" target="_blank" rel="noopener noreferrer">
+                    <img class="gemera" src="img/gemera.jpg" alt="Koenigsegg Gemera" width="1600" height="1000" loading="lazy" decoding="async"></a>
                 Det är en fyrsitsig bil.
             </p>
         </div>
 
         <iframe 
             src="https://www.youtube.com/embed/nuBnP_GH_20?si=P2C_fLrqce0bQdbf" 
-            title="YouTube video"
-            frameborder="0"
+            title="YouTube-video om Koenigsegg"
+            width="560"
+            height="315"
+            loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
             referrerpolicy="strict-origin-when-cross-origin" 
             allowfullscreen>
         </iframe>
     </main>
+    <site-footer></site-footer>
 </body>
 </html>

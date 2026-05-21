@@ -12,8 +12,10 @@ p {
 }
 
 main{
-    padding-inline: 20%;
-    padding-block: 5%;
+    width: min(100% - 2rem, 1000px);
+    margin-inline: auto;
+    padding-block: clamp(3rem, 6vw, 5rem);
+    padding-inline: 0;
 }
 
 article{
@@ -23,11 +25,30 @@ article{
 }
 
 img{
-    width: 150%;
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .flex-text{
     display: flex;
     align-items: center;
     gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+    .flex-text {
+        align-items: start;
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        width: min(100% - 1.5rem, 1000px);
+    }
+
+    .flex-text {
+        flex-direction: column;
+        align-items: start;
+    }
 }

@@ -6,37 +6,52 @@ body{
 }
 
 main{
-    margin: 2rem;
-    font-size: 24px;
+    width: min(100% - 2rem, 900px);
+    margin: 5rem auto 0;
+    font-size: clamp(1rem, 2vw, 1.5rem);
 }
 
 img {
     display: block;
     object-fit: cover;
     max-width: 100%;
+    height: auto;
     margin-bottom: 2.5rem;
 }
 .agera{
     border-radius: 2.5rem;
-    width: 500px;
-    margin-top: 5rem;
+    width: min(100%, 500px);
     
     
 }
 .regera{
     border: 5px solid var(--clr-border);
-    width: 490px;
+    width: min(100%, 490px);
 }
 .gemera{
     display: inline-block;
-    width: 200px;
+    width: min(45vw, 200px);
     vertical-align: middle;
     margin-left: 1rem;
     margin-right: 1rem;
 }
 
 iframe{
-    height: 315px;
-    width:  560px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    max-width: 100%;
+    width: 560px;
     border: none;
+}
+
+@media (max-width: 480px) {
+    main {
+        width: min(100% - 1rem, 900px);
+    }
+
+    .gemera {
+        display: block;
+        width: min(100%, 220px);
+        margin: 1rem 0;
+    }
 }

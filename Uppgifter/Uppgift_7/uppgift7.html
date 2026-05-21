@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Uppgift 7 visar grundläggande CSS-positionering med en parent-container och tre boxar.">
     <title>Uppgift 7 - Position</title>
 
     <link rel="stylesheet" href="/assets/css/variabler.css">
@@ -12,12 +13,15 @@
 
     <link rel="stylesheet" href="assets/style.css">
 
-    <script src="/assets/js/site-header.js"></script>
+    <script src="/assets/js/site-header.js" defer></script>
+    <script src="/assets/js/site-footer.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
     <site-header></site-header>
-    <main>
+    <main id="main-content">
+        <h1 class="visually-hidden">Uppgift 7: Positionering</h1>
         <div class="parent">
             parent
             <div class="box one">one</div>
@@ -25,6 +29,7 @@
             <div class="box three">three</div>
         </div>
     </main>
+    <site-footer></site-footer>
 </body>
 
 </html>

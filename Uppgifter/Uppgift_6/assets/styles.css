@@ -7,8 +7,8 @@ body{
 }
 
 main{
-    max-width: 70%;  
-    margin: auto;  
+    width: min(100% - 2rem, 1100px);
+    margin-inline: auto;  
     margin-top: 6rem;
 }
 
@@ -18,7 +18,9 @@ h1{
 }
 
 img {
+    display: block;
     max-width: 100%;
+    height: auto;
 }
 
 .img-flex{
@@ -39,9 +41,43 @@ img {
 section{
     display: grid;
     font-weight: 400;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 1rem;
+    row-gap: 1.5rem;
     margin-bottom: 4rem;
     
+}
+
+@media (max-width: 1024px) {
+    section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .img-flex,
+    .img-grid {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .article-4 {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        width: min(100% - 1.5rem, 1100px);
+    }
+
+    section {
+        grid-template-columns: 1fr;
+    }
+
+    .img-flex,
+    .img-grid,
+    .article-4 {
+        grid-column: auto;
+        grid-row: auto;
+    }
 }
 

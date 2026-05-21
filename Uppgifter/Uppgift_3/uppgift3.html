@@ -4,23 +4,26 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Uppgift 3 om relativa länkar, externa länkar, ankarlänkar och e-postlänkar.">
     <title>Uppgift 3</title>
     <link rel="stylesheet" href="/assets/css/variabler.css">
     <link rel="stylesheet" href="/assets/css/nav-style.css">
     <link rel="stylesheet" href="assets/styles.css">
-<script src="/assets/js/site-header.js"></script>
+<script src="/assets/js/site-header.js" defer></script>
+<script src="/assets/js/site-footer.js" defer></script>
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
 <site-header></site-header>
-    <main>
+    <main id="main-content">
         <div>
             <h1 id="home">Uppgift 3</h1>
         </div>
 
         <div>
             <a href="/Uppgifter/Uppgift_2/uppgift2.html" class="u-link">Uppgift 2</a>
-            <a href="https://www.youtube.com" target="_blank" class="u-link">YouTube</a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="u-link">YouTube</a>
             <a href="#123" class="u-link">Går till 123</a>
             <a href="mailto:lillebrorisakpeter.gellerstam@elev.ga.dbgy.se" class="u-link">Maila mig</a>
         </div>
@@ -65,6 +68,7 @@
             <a href="uppgift3.html" class="u-link">Till toppen</a>
         </div>
     </main>
+<site-footer></site-footer>
 </body>
 
 </html>

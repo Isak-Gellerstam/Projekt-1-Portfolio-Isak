@@ -10,11 +10,11 @@ class SiteHeader extends HTMLElement {
             <ul class="primary-navigation" id="primary-navigation">
                 <li><a class="nav-link" href="/index.html">Hem</a></li>
                 <li class="dropdown">
-                    <a class="nav-link" href="#">Portfolio</a>
+                    <button class="nav-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">Portfolio</button>
                     <ul>
                         <li><a class="nav-link" href="/portfolio.html">Visa Allt</a></li>
                         <li class="dropdown">
-                            <a class="nav-link" href="#">Uppgifter</a>
+                            <button class="nav-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">Uppgifter</button>
                             <ul>
                                 <li><a class="nav-link" href="/Uppgifter/Uppgift_1/uppgift1.html">Uppgift 1: Hello world</a></li>
                                 <li><a class="nav-link" href="/Uppgifter/Uppgift_2/uppgift2.html">Uppgift 2: Grundläggande element</a></li>
@@ -24,7 +24,7 @@ class SiteHeader extends HTMLElement {
                                 <li><a class="nav-link" href="/Uppgifter/Uppgift_6/uppgift6.html">Uppgift 6: CSS Grid</a></li>
                                 <li><a class="nav-link" href="/Uppgifter/Uppgift_7/uppgift7.html">Uppgift 7: Position</a></li>                            
                                 <li class="dropdown">
-                                    <a class="nav-link" href="/Uppgifter/Uppgift_8/uppgift8.html">Uppgift 8: Animations</a>
+                                    <button class="nav-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">Uppgift 8: Animations</button>
                                     <ul>
                                         <li><a class="nav-link" href="/Uppgifter/Uppgift_8/uppgift8.html">Uppgift 8.1: Animations </a></li>
                                         <li><a class="nav-link" href="/Uppgifter/Uppgift_8/uppgift8.2.html">Uppgift 8.2: Animations </a></li>
@@ -33,11 +33,11 @@ class SiteHeader extends HTMLElement {
                             </ul>
                         </li>
                         <li class="dropdown">
-                            <a class="nav-link" href="#">Projekt</a>
+                            <button class="nav-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">Projekt</button>
                             <ul>
                                 <li><a class="nav-link" href="/portfolio.html">Projekt 1</a></li>
                                 <li class="dropdown">
-                                    <a class="nav-link" href="#">Projekt 2</a>
+                                    <button class="nav-link dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">Projekt 2</button>
                                     <ul>
                                         <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-grunder.html">Grunderna</a></li>
                                         <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-historia.html">Historia</a></li>
@@ -45,7 +45,7 @@ class SiteHeader extends HTMLElement {
                                         <li><a class="nav-link" href="/projekt/projekt-2/projekt-2-DOM.html">Hur fungerar det?</a></li>
                                     </ul>
                                 </li>
-                                <li><a class="nav-link" href="#">Största Projekt 3</a></li>
+                                <li><a class="nav-link" href="/projekt/projekt-3-responivitet/responsive/index.html">Projekt 3</a></li>
                             </ul>
                         </li>
                     </ul>
@@ -54,8 +54,8 @@ class SiteHeader extends HTMLElement {
             </ul>
         </div>
 
-        <button class="hamburger-button" id="hamburger-button" aria-label="Öppna meny" aria-expanded="false">
-            <svg aria-hidden="true" fill="var(--clr-secondary)" class="icon-hamburger" viewbox="0 0 100 100" width="32">
+        <button class="hamburger-button" id="hamburger-button" type="button" aria-label="Öppna meny" aria-controls="primary-navigation" aria-expanded="false">
+            <svg aria-hidden="true" fill="var(--clr-secondary)" class="icon-hamburger" viewBox="0 0 100 100" width="32" height="32">
                 <rect class="line top" width="90" height="3" x="5" y="30" rx="2"></rect>
                 <rect class="line middle" width="90" height="3" x="5" y="50" rx="2"></rect>
                 <rect class="line bottom" width="50" height="3" x="45" y="70" rx="2"></rect>
@@ -65,6 +65,7 @@ class SiteHeader extends HTMLElement {
         `;
 
         this.initLogic();
+        this.setActiveLink();
     }
 
     initLogic() {
@@ -73,47 +74,102 @@ class SiteHeader extends HTMLElement {
 
         if (primaryNavigation && btnHamburger) {
             const iconHamburger = btnHamburger.querySelector(".icon-hamburger");
+            const mobileQuery = window.matchMedia("(width < 480px)");
+            const dropdownToggles = this.querySelectorAll(".dropdown-toggle");
 
-            const closeMenu = () => {
-                primaryNavigation.classList.remove("open");
-                document.body.style.overflow = "";
-                if (iconHamburger) iconHamburger.classList.remove("morphToClose");
-                btnHamburger.setAttribute("aria-expanded", "false");
+            const setDropdownState = (toggle, isExpanded) => {
+                toggle.setAttribute("aria-expanded", String(isExpanded));
+                toggle.parentElement.classList.toggle("expanded", isExpanded);
+            };
+
+            const closeDropdowns = (except = null) => {
+                dropdownToggles.forEach((toggle) => {
+                    if (toggle !== except && !toggle.parentElement.contains(except)) {
+                        setDropdownState(toggle, false);
+                    }
+                });
+            };
+
+            const setMenuState = (isOpen) => {
+                primaryNavigation.classList.toggle("open", isOpen);
+                document.body.style.overflow = isOpen ? "hidden" : "";
+                if (iconHamburger) iconHamburger.classList.toggle("morphToClose", isOpen);
+                btnHamburger.setAttribute("aria-expanded", String(isOpen));
+                btnHamburger.setAttribute("aria-label", isOpen ? "Stäng meny" : "Öppna meny");
+
+                if (mobileQuery.matches) {
+                    primaryNavigation.inert = !isOpen;
+                } else {
+                    primaryNavigation.inert = false;
+                }
+
+                if (!isOpen) {
+                    closeDropdowns();
+                }
             };
 
             btnHamburger.addEventListener("click", (e) => {
                 e.stopPropagation();
-                const isOpened = primaryNavigation.classList.toggle("open");
-                document.body.style.overflow = isOpened ? "hidden" : "";
-                if (iconHamburger) iconHamburger.classList.toggle("morphToClose");
-                btnHamburger.setAttribute("aria-expanded", isOpened);
+                setMenuState(!primaryNavigation.classList.contains("open"));
             });
 
-            // Logik för att fälla ut dropdowns via klick på mobil (istället för hover)
-            const dropdownToggles = this.querySelectorAll('.dropdown > a');
-            dropdownToggles.forEach(toggle => {
-                toggle.addEventListener('click', (e) => {
-                    if (window.innerWidth <= 768 && toggle.getAttribute('href') === '#') {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        toggle.parentElement.classList.toggle('expanded');
-                    }
+            dropdownToggles.forEach((toggle) => {
+                toggle.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+                    closeDropdowns(toggle);
+                    setDropdownState(toggle, !isExpanded);
                 });
             });
 
             document.addEventListener("click", (e) => {
                 if (!primaryNavigation.contains(e.target) && !btnHamburger.contains(e.target)) {
-                    closeMenu();
+                    setMenuState(false);
+                    closeDropdowns();
                 }
             });
 
             document.addEventListener("keydown", (e) => {
-                if (e.key === "Escape" && primaryNavigation.classList.contains("open")) {
-                    closeMenu();
-                    btnHamburger.focus();
+                if (e.key === "Escape") {
+                    if (primaryNavigation.classList.contains("open")) {
+                        setMenuState(false);
+                        btnHamburger.focus();
+                    } else {
+                        closeDropdowns();
+                    }
                 }
             });
+
+            const syncNavigationState = () => {
+                if (!mobileQuery.matches) {
+                    primaryNavigation.classList.remove("open");
+                    primaryNavigation.inert = false;
+                    document.body.style.overflow = "";
+                    if (iconHamburger) iconHamburger.classList.remove("morphToClose");
+                    btnHamburger.setAttribute("aria-expanded", "false");
+                    btnHamburger.setAttribute("aria-label", "Öppna meny");
+                    return;
+                }
+
+                setMenuState(primaryNavigation.classList.contains("open"));
+            };
+
+            syncNavigationState();
+            mobileQuery.addEventListener("change", syncNavigationState);
         }
+    }
+
+    setActiveLink() {
+        const currentPath = window.location.pathname.replace(/\/$/, "/index.html");
+
+        this.querySelectorAll("a.nav-link[href]").forEach((link) => {
+            const linkPath = new URL(link.getAttribute("href"), window.location.origin).pathname;
+
+            if (linkPath === currentPath) {
+                link.classList.add("active");
+                link.setAttribute("aria-current", "page");
+            }
+        });
     }
 }
 

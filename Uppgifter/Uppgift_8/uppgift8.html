@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Uppgift 8 visar en enkel CSS-animation som startar vid hover.">
     <title>Uppgift 8</title>
 
     <link rel="stylesheet" href="/assets/css/variabler.css">
@@ -12,16 +13,19 @@
 
     <link rel="stylesheet" href="assets/style.css">
 
-    <script src="/assets/js/site-header.js"></script>
+    <script src="/assets/js/site-header.js" defer></script>
+    <script src="/assets/js/site-footer.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
     <site-header></site-header>
     
     <aside>
         <span class="title">Enkla animationsexempel</span>
     </aside>
-    <main class="content">
+    <main id="main-content" class="content">
+        <h1 class="visually-hidden">Uppgift 8: CSS-animation vid hover</h1>
         <div class="parent">
             <div class="child">
                 <p class="box-text">Hover over me</p>
@@ -32,6 +36,7 @@
     </main>
 
 
+    <site-footer></site-footer>
 </body>
 
 </html>

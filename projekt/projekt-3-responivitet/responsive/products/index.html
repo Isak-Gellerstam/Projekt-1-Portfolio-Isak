@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore Responsive products built around flexible layouts, responsive images and mobile friendly design.">
+    <title>Responsive&trade;</title>
+
+    <link rel="stylesheet" href="../assets/style.css">
+
+    <script src="../assets/button.js" defer></script>
+
+</head>
+
+<body>
+    <nav class="navigation-bar">
+        <div class="flex-layout">
+            <img class="main-logo" src="../img/m2logo.svg" alt="logo" width="32" height="32">
+            <span class="upper">Responsive&trade;</span>
+        </div>
+
+        <ul class="primary-navigation" id="primary-navigation">
+            <li><a class="nav-link" href="../index.html">Home</a></li>
+            <li><a class="nav-link selected" href="index.html">Products</a></li>
+            <li><a class="nav-link" href="../index.html#about">About us</a></li>
+            <li><a class="nav-link" href="../index.html#contact">Contact</a></li>
+        </ul>
+
+
+        <button class="hamburger-button" id="hamburger-button" type="button" aria-label="Open menu"
+            aria-controls="primary-navigation" aria-expanded="false">
+            <svg fill="black" class="icon-hamburger" viewBox="0 0 100 100" width="32" aria-hidden="true"
+                focusable="false">
+                <rect class="line top" width="90" height="3" x="5" y="30" rx="2"></rect>
+                <rect class="line middle" width="90" height="3" x="5" y="50" rx="2"></rect>
+                <rect class="line bottom" width="90" height="3" x="5" y="70" rx="2"></rect>
+            </svg>
+        </button>
+
+    </nav>
+    <header class="margins">
+        <h1>Products</h1>
+    </header>
+    <main>
+        <section class="margins">
+            <!--TODO: FRIVILLIG: Gör klart sidan om du har tid-->
+            <div class="card-layout">
+                <article class="card"><img class="card-image" src="../img/girl_coder.webp" alt="Girl coding"
+                        loading="lazy" decoding="async"></article>
+                <article class="card"><img class="card-image" src="../img/dom.webp" alt="DOM illustration"
+                        loading="lazy" decoding="async"></article>
+                <article class="card"><img class="card-image" src="../img/ethics.webp" alt="Tech ethics" loading="lazy"
+                        decoding="async"></article>
+                <article class="card"><img class="card-image" src="../img/jump_1080p.webp" alt="Jump" loading="lazy"
+                        decoding="async"></article>
+            </div>
+        </section>
+    </main>
+    <footer>
+
+        <div class="footer-container margins">
+            <div class="footer-info">
+                <div class="flex-layout">
+                    <img class="main-logo" src="../img/m2logo.svg" alt="logo" width="32" height="32">
+                    <span class="upper color-reversed">Responsive&trade;</span>
+                </div>
+            </div>
+            <nav class="footer-navigation-bar">
+                <span class="footer-title">Navigation</span>
+                <ul class="footer-navigation">
+                    <li><a class="footer-link" href="../index.html">Home</a></li>
+                    <li><a class="footer-link selected" href="index.html">Products</a></li>
+                    <li><a class="footer-link" href="../index.html#contact">Contact</a></li>
+                    <li><a class="footer-link" href="../index.html#about">About us</a></li>
+                </ul>
+            </nav>
+            <div class="footer-info">
+                <span class="footer-title">Information</span>
+                <p class="footer-text">Responsive&trade;</p>
+                <p class="footer-text">123 CSS Grid Street, Flextown</p>
+                <p class="footer-text"><a class="footer-link" href="mailto:info@responsive.com">info@responsive.com</a>
+                </p>
+            </div>
+            <div class="footer-social">
+                <span class="footer-title">Follow Us</span>
+
+                <ul class="social-links flex-layout">
+                    <li><a class="footer-link" href="https://www.facebook.com/" target="_blank" rel="noopener"><img
+                                class="logo" src="../img/social/Facebook_Logo_(2019).png.webp" alt="Facebook" width="32"
+                                height="32" loading="lazy" decoding="async"></a></li>
+                    <li><a class="footer-link" href="https://x.com/" target="_blank" rel="noopener"><img class="logo"
+                                src="../img/social/x.png" alt="X" width="32" height="32" loading="lazy"
+                                decoding="async"></a></li>
+                    <li><a class="footer-link" href="https://www.linkedin.com/" target="_blank" rel="noopener"><img
+                                class="logo" src="../img/social/linked.png" alt="LinkedIn" width="32" height="32"
+                                loading="lazy" decoding="async"></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom margins">
+            <p class="footer-text small">&copy; 2026 Responsive&trade;. All rights reserved. | Privacy Policy | Terms
+                of Service</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -4,14 +4,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Isak Gellerstams portfolio för webbutveckling. Se projekt och uppgifter inom HTML, CSS och JavaScript.">
-  <title>Webbutveckling</title>
+  <meta name="description" content="Isak Gellerstams portfolio med webbutvecklingsprojekt och uppgifter inom HTML, CSS, JavaScript, responsivitet och tillgänglighet.">
+  <meta property="og:title" content="Isak Gellerstam | Webbutvecklingsportfolio">
+  <meta property="og:description" content="Se Isaks projekt och uppgifter inom modern webbutveckling.">
+  <meta property="og:type" content="website">
+  <title>Isak Gellerstam | Webbutvecklingsportfolio</title>
 
   <link rel="stylesheet" href="/assets/css/variabler.css">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/nav-style.css">
 
-  <script src="/assets/js/site-header.js"></script>
+  <script src="/assets/js/site-header.js" defer></script>
+  <script src="/assets/js/site-footer.js" defer></script>
 
 </head>
 
@@ -24,17 +28,16 @@
   <main id="main-content">
     <section class="hero-section">
       <div class="hero-content">
-        <h1>Hej</h1>
-        <p class="sub-heading">Mit namn är Isak Gellerstam</p>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum cum debitis exercitationem voluptas, nobis
-          inventore ipsam tempora sed aperiam nulla in, atque a nisi aliquid optio architecto cupiditate, saepe illo!
-        </p>
-        <a href="portfolio.html" class="button">Se Mina Projekt</a>
+        <h1>Isak Gellerstams webbutvecklingsportfolio</h1>
+        <p class="sub-heading">Mitt namn är Isak Gellerstam</p>
+        <p>Här samlar jag uppgifter och projekt där jag tränar på semantisk HTML, CSS-layout, responsiv design,
+          tillgänglighet och grundläggande JavaScript.</p>
+        <a href="portfolio.html" class="button">Se mina projekt</a>
       </div>
     </section>
 
-    <section>
-      <h2>Utvalda Projekt</h2>
+    <section aria-labelledby="featured-heading">
+      <h2 id="featured-heading">Utvalda projekt</h2>
 
       <a class="uppgift-card" href="Uppgifter/Uppgift_2/uppgift2.html">
         <div class="card-div">
@@ -45,7 +48,7 @@
               Och styla en lista över de CSS-egenskaper du lärt dig.</span>
           </p>
         </div>
-        <img src="assets/img/Grundlägande-element.png" alt="bild på Uppgiften" class="card-img">
+        <img src="assets/img/Grundlägande-element.png" alt="Skärmbild från uppgift om semantiska HTML-element" class="card-img" width="1919" height="865" loading="lazy" decoding="async">
       </a>
 
       <a class="uppgift-card" href="Uppgifter/Uppgift_4/uppgift4.html">
@@ -59,7 +62,7 @@
             </span>
           </p>
         </div>
-        <img src="assets/img/img-&-video.png" alt="bild på Uppgiften" class="card-img">
+        <img src="assets/img/img-&-video.png" alt="Skärmbild från uppgift om bilder och inbäddad video" class="card-img" width="1919" height="867" loading="lazy" decoding="async">
       </a>
 
       <a class="uppgift-card" href="Uppgifter/Uppgift_6/uppgift6.html">
@@ -71,16 +74,14 @@
               i den bifogade zip-filen, där ni ska använda Grid för hela strukturen med undantag för nav-menyn.</span>
           </p>
         </div>
-        <img src="assets/img/CSS-grid.png" alt="bild på Uppgift 6" class="card-img">
+        <img src="assets/img/CSS-grid.png" alt="Skärmbild från uppgift om CSS Grid" class="card-img" width="1896" height="799" loading="lazy" decoding="async">
       </a>
-      <a href="portfolio.html" class="button" style="margin-top: 2rem;">Se Alla Projekt</a>
+      <a href="portfolio.html" class="button section-cta">Se alla projekt</a>
     </section>
 
   </main>
 
-  <footer>
-    <p>&copy; 2026 Isak</p>
-  </footer>
+  <site-footer></site-footer>
 
 </body>
 

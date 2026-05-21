@@ -9,7 +9,7 @@
   --clr-bg-highlight: hsl(222 45% 10%);
   --clr-bg-ascent: hsl(210, 58%, 14%);
 
-  --clr-highlight: hsl(222 27% 43%);
+  --clr-highlight: hsl(221 70% 78%);
   
 
   --clr-border: hsl(222 34% 20%);
@@ -22,7 +22,7 @@
 
 
   /* button color */
-  --clr-button: hsl(222, 47%, 55%);
+  --clr-button: hsl(222, 47%, 38%);
 
   /* footer */
   --footer-bg: linear-gradient(to bottom left, 

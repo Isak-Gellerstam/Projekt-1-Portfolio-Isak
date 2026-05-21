@@ -172,6 +172,7 @@ p {
     margin: 0;
     padding: 0;
     margin-bottom: 3rem;
+    scroll-margin-top: 6rem;
 }
 
 .grund-content h2,
@@ -221,7 +222,7 @@ p {
     .sidebar-nav {
         position: static;
         margin-right: auto;
-        margin-left: 4rem;
+        margin-left: 0;
     }
 
     .element {
@@ -237,6 +238,22 @@ p {
     }
 
 
+}
+
+@media (min-width: 901px) and (max-width: 1024px) {
+    .page-container {
+        grid-template-columns: 180px 1fr;
+        gap: 1.5rem;
+        padding-inline: 1.5rem;
+    }
+
+    .content-sections {
+        padding-inline: 1.5rem;
+    }
+
+    .content-block img {
+        max-width: 360px;
+    }
 }
 
 @media (max-width: 768px) {
