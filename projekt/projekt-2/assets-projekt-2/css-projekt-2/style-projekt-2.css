@@ -222,7 +222,7 @@ p {
     .sidebar-nav {
         position: static;
         margin-right: auto;
-        margin-left: 0;
+        margin-left: 5%;
     }
 
     .element {
