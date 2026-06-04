@@ -88,7 +88,7 @@ nav.navigation-bar {
 
     z-index: -1;
 
-    background: linear-gradient(to bottom, hsl(255 100% 100% / 0.2) 70%, #fafafa);
+    background: linear-gradient(to bottom, hsl(255 100% 100% / 0.3) 70%, #fafafa);
 }
 
 main {
@@ -406,6 +406,10 @@ img {
         pointer-events: auto;
         transition-delay: 0s;
     }
+
+    .main-header::after{
+        background:linear-gradient(to bottom, hsl(255 100% 100% / 0.5) 70%, #fafafa);
+    }
 }
 
 
@@ -427,6 +431,10 @@ img {
     .main-header {
         height: 65vh;
         clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    }
+
+    .main-header::after{
+        background:linear-gradient(to bottom, hsl(255 100% 100% / 0.5) 70%, #fafafa);
     }
 
     .main-title {
