@@ -336,6 +336,11 @@ img {
     .main-header {
         height: 60vh;
         clip-path: none;
+        background-position: center left -10rem;
+    }
+
+     .main-header::after{
+        background:linear-gradient(to bottom, hsl(255 100% 100% / 0.6) 70%, #fafafa);
     }
 
     .main-title {
@@ -406,10 +411,6 @@ img {
         pointer-events: auto;
         transition-delay: 0s;
     }
-
-    .main-header::after{
-        background:linear-gradient(to bottom, hsl(255 100% 100% / 0.5) 70%, #fafafa);
-    }
 }
 
 
@@ -431,6 +432,7 @@ img {
     .main-header {
         height: 65vh;
         clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        background-position: center left -5rem;
     }
 
     .main-header::after{
